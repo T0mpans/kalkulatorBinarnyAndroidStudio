@@ -84,6 +84,7 @@ public class MainActivity extends AppCompatActivity {
                     }
             );
         }
+
         spinnerZ.setOnItemSelectedListener(
                 new AdapterView.OnItemSelectedListener() {
                     @Override
