@@ -65,9 +65,7 @@ public class MainActivity extends AppCompatActivity {
         listaPrzyciskow.add(button14);
         listaPrzyciskow.add(button15);
 
-        String liczbaWInpucie = "";
         for (Button button:listaPrzyciskow) {
-
             button.setOnClickListener(
                     new View.OnClickListener() {
                         @Override
@@ -75,7 +73,13 @@ public class MainActivity extends AppCompatActivity {
                             String liczba = button.getText().toString();
                             String juzDodane = editTextLiczba.getText().toString();
                             editTextLiczba.setText(juzDodane+liczba+"");
-
+                            if (juzDodane.charAt(0)==0){
+                                String juzDodane2 = juzDodane;
+                                juzDodane = "";
+                                for (int i = 0; i < juzDodane2.length(); i++) {
+                                    juzDodane+=juzDodane2.charAt(i+1);
+                                }
+                            }
                         }
                     }
             );
@@ -95,5 +99,48 @@ public class MainActivity extends AppCompatActivity {
                     }
                 }
         );
+        buttonPolicz.setOnClickListener(
+                new View.OnClickListener() {
+                    @Override
+                    public void onClick(View view) {
+
+                    }
+                }
+        );
+
+
+    }
+    public static String naDziesietny(int NaJakiSystem, int LiczbaDoPrzeliczenia){
+        String wynik = "";
+        int reszta = 1;
+        while (reszta >0){
+            reszta = LiczbaDoPrzeliczenia  % NaJakiSystem;
+            LiczbaDoPrzeliczenia = LiczbaDoPrzeliczenia / NaJakiSystem;
+            if (reszta !=0){
+                wynik = wynik + reszta;
+            }
+        }
+        String odwroconyWynik = "";
+        for (int i = wynik.length()-1; i >=0 ; i--) {
+            odwroconyWynik = odwroconyWynik + wynik.charAt(i);
+        }
+
+        return odwroconyWynik;
+    }
+
+    public static int zDziesietnego(String LiczbaTekstowo, int NaJakiSystem){
+        int wynik = 0;
+        int potega = 1;
+        for (int i = LiczbaTekstowo.length()-1; i >=0; i--) {
+            if ((int)LiczbaTekstowo.charAt(i)>(int)'A' && (int)LiczbaTekstowo.charAt(i)<(int)'F'){
+                wynik = wynik + ((int)LiczbaTekstowo.charAt(i)-55) * potega;
+            }else {
+                int cyfra = Integer.parseInt(LiczbaTekstowo.charAt(i) + "");
+                wynik = wynik + cyfra * potega;
+                potega = potega * NaJakiSystem;
+
+            }}
+
+        return wynik;
     }
 }
