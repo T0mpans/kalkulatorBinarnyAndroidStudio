@@ -73,13 +73,12 @@ public class MainActivity extends AppCompatActivity {
                             String liczba = button.getText().toString();
                             String juzDodane = editTextLiczba.getText().toString();
                             editTextLiczba.setText(juzDodane+liczba+"");
-                            if (juzDodane.charAt(0)==0){
-                                String juzDodane2 = juzDodane;
-                                juzDodane = "";
-                                for (int i = 0; i < juzDodane2.length(); i++) {
-                                    juzDodane+=juzDodane2.charAt(i+1);
-                                }
+
+                            if (juzDodane.length() > 0 && juzDodane.charAt(0) == '0') {
+                                juzDodane = juzDodane.substring(1);
                             }
+
+                            editTextLiczba.setText(juzDodane + liczba);
                         }
                     }
             );
@@ -100,14 +99,41 @@ public class MainActivity extends AppCompatActivity {
                     }
                 }
         );
-        buttonPolicz.setOnClickListener(
-                new View.OnClickListener() {
-                    @Override
-                    public void onClick(View view) {
+//        buttonPolicz.setOnClickListener(
+//                new View.OnClickListener() {
+//                    @Override
+//                    public void onClick(View view) {
+//
+//                    }
+//                }
+//        );
+        buttonPolicz.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
 
-                    }
+                String liczba = editTextLiczba.getText().toString();
+
+                if (liczba.isEmpty()) {
+                    editTextLiczba.setError("Wpisz liczbę");
+                    return;
                 }
-        );
+                int systemZ = Integer.parseInt(spinnerZ.getSelectedItem().toString());
+                int systemNa = Integer.parseInt(spinnerNa.getSelectedItem().toString());
+
+                if (systemZ < 2 || systemZ > 16 ||
+                        systemNa < 2 || systemNa > 16) {
+                    editTextLiczba.setError("Nieobsługiwany system");
+                    return;
+                }
+
+                java.math.BigInteger liczbaDziesietna =
+                        new java.math.BigInteger(liczba, systemZ);
+
+                String wynik = liczbaDziesietna.toString(systemNa).toUpperCase();
+
+                editTextLiczba.setText(wynik);
+            }
+        });
 
 
     }
