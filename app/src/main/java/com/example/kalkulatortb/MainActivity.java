@@ -111,62 +111,84 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onClick(View view) {
 
-                String liczba = editTextLiczba.getText().toString();
+                String liczba = editTextLiczba.getText().toString().toUpperCase();
 
                 if (liczba.isEmpty()) {
                     editTextLiczba.setError("Wpisz liczbę");
                     return;
                 }
+
                 int systemZ = Integer.parseInt(spinnerZ.getSelectedItem().toString());
                 int systemNa = Integer.parseInt(spinnerNa.getSelectedItem().toString());
 
-                if (systemZ < 2 || systemZ > 16 ||
-                        systemNa < 2 || systemNa > 16) {
-                    editTextLiczba.setError("Nieobsługiwany system");
-                    return;
-                }
+                    int liczbaDziesietna = zDziesietnego(liczba, systemZ);
 
-                java.math.BigInteger liczbaDziesietna =
-                        new java.math.BigInteger(liczba, systemZ);
+                    String wynik = naDziesietny(systemNa, liczbaDziesietna);
 
-                String wynik = liczbaDziesietna.toString(systemNa).toUpperCase();
-
-                editTextLiczba.setText(wynik);
+                    editTextLiczba.setText(wynik);
             }
         });
 
+        buttonWyczysc.setOnClickListener(
+                new View.OnClickListener() {
+                    @Override
+                    public void onClick(View view) {
+                        editTextLiczba.setText("");
+                    }
+                }
+        );
+
 
     }
-    public static String naDziesietny(int NaJakiSystem, int LiczbaDoPrzeliczenia){
+    public static String naDziesietny(int NaJakiSystem, int LiczbaDoPrzeliczenia) {
         String wynik = "";
-        int reszta = 1;
-        while (reszta >0){
-            reszta = LiczbaDoPrzeliczenia  % NaJakiSystem;
-            LiczbaDoPrzeliczenia = LiczbaDoPrzeliczenia / NaJakiSystem;
-            if (reszta !=0){
-                wynik = wynik + reszta;
-            }
-        }
-        String odwroconyWynik = "";
-        for (int i = wynik.length()-1; i >=0 ; i--) {
-            odwroconyWynik = odwroconyWynik + wynik.charAt(i);
+
+        if (LiczbaDoPrzeliczenia == 0) {
+            return "0";
         }
 
-        return odwroconyWynik;
+        while (LiczbaDoPrzeliczenia > 0) {
+            int reszta = LiczbaDoPrzeliczenia % NaJakiSystem;
+
+            if (reszta < 10) {
+                wynik = reszta + wynik;
+            } else {
+                wynik = (char)('A' + reszta - 10) + wynik;
+            }
+
+            LiczbaDoPrzeliczenia = LiczbaDoPrzeliczenia / NaJakiSystem;
+        }
+
+        return wynik;
     }
 
-    public static int zDziesietnego(String LiczbaTekstowo, int NaJakiSystem){
+
+    public static int zDziesietnego(String LiczbaTekstowo, int NaJakiSystem) {
+
         int wynik = 0;
         int potega = 1;
-        for (int i = LiczbaTekstowo.length()-1; i >=0; i--) {
-            if ((int)LiczbaTekstowo.charAt(i)>(int)'A' && (int)LiczbaTekstowo.charAt(i)<(int)'F'){
-                wynik = wynik + ((int)LiczbaTekstowo.charAt(i)-55) * potega;
-            }else {
-                int cyfra = Integer.parseInt(LiczbaTekstowo.charAt(i) + "");
-                wynik = wynik + cyfra * potega;
-                potega = potega * NaJakiSystem;
 
-            }}
+        for (int i = LiczbaTekstowo.length() - 1; i >= 0; i--) {
+
+            char znak = LiczbaTekstowo.charAt(i);
+
+            int cyfra;
+
+            if (znak >= '0' && znak <= '9') {
+                cyfra = znak - '0';
+            } else if (znak >= 'A' && znak <= 'F') {
+                cyfra = znak - 'A' + 10;
+            } else {
+                throw new IllegalArgumentException("Niepoprawna cyfra");
+            }
+
+            if (cyfra >= NaJakiSystem) {
+                throw new IllegalArgumentException("Cyfra poza zakresem systemu");
+            }
+
+            wynik += cyfra * potega;
+            potega *= NaJakiSystem;
+        }
 
         return wynik;
     }
