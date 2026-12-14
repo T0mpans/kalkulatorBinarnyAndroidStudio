@@ -99,18 +99,10 @@ public class MainActivity extends AppCompatActivity {
                     }
                 }
         );
-//        buttonPolicz.setOnClickListener(
-//                new View.OnClickListener() {
-//                    @Override
-//                    public void onClick(View view) {
-//
-//                    }
-//                }
-//        );
+
         buttonPolicz.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-
                 String liczba = editTextLiczba.getText().toString().toUpperCase();
 
                 if (liczba.isEmpty()) {
@@ -121,11 +113,11 @@ public class MainActivity extends AppCompatActivity {
                 int systemZ = Integer.parseInt(spinnerZ.getSelectedItem().toString());
                 int systemNa = Integer.parseInt(spinnerNa.getSelectedItem().toString());
 
-                    int liczbaDziesietna = zDziesietnego(liczba, systemZ);
+                int liczbaDziesietna = zDziesietnego(liczba, systemZ);
 
-                    String wynik = naDziesietny(systemNa, liczbaDziesietna);
+                String wynik = naDziesietny(systemNa, liczbaDziesietna);
 
-                    editTextLiczba.setText(wynik);
+                editTextLiczba.setText(wynik);
             }
         });
 
@@ -143,10 +135,6 @@ public class MainActivity extends AppCompatActivity {
     public static String naDziesietny(int NaJakiSystem, int LiczbaDoPrzeliczenia) {
         String wynik = "";
 
-        if (LiczbaDoPrzeliczenia == 0) {
-            return "0";
-        }
-
         while (LiczbaDoPrzeliczenia > 0) {
             int reszta = LiczbaDoPrzeliczenia % NaJakiSystem;
 
@@ -158,20 +146,16 @@ public class MainActivity extends AppCompatActivity {
 
             LiczbaDoPrzeliczenia = LiczbaDoPrzeliczenia / NaJakiSystem;
         }
-
         return wynik;
     }
 
 
     public static int zDziesietnego(String LiczbaTekstowo, int NaJakiSystem) {
-
         int wynik = 0;
         int potega = 1;
 
         for (int i = LiczbaTekstowo.length() - 1; i >= 0; i--) {
-
             char znak = LiczbaTekstowo.charAt(i);
-
             int cyfra;
 
             if (znak >= '0' && znak <= '9') {
@@ -180,10 +164,6 @@ public class MainActivity extends AppCompatActivity {
                 cyfra = znak - 'A' + 10;
             } else {
                 throw new IllegalArgumentException("Niepoprawna cyfra");
-            }
-
-            if (cyfra >= NaJakiSystem) {
-                throw new IllegalArgumentException("Cyfra poza zakresem systemu");
             }
 
             wynik += cyfra * potega;
